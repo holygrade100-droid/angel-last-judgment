@@ -29,6 +29,18 @@ tools/verify_apk.sh build/angel-last-judgment-0.1.0.apk
 
 GitHub Actions самостоятельно устанавливает инструменты, запускает игровые проверки, проверяет подпись и манифест APK, затем публикует APK и SHA-256 вместе. Задача запускается для Pull Request, коммитов в `main` и вручную.
 
+## Компактный release APK
+
+Подписанный APK для `arm64-v8a` доступен в [GitHub Releases](https://github.com/holygrade100-droid/angel-last-judgment/releases). У него версия 0.1.0 и код версии 2. При переходе с тестового APK Android потребует удалить прежнее приложение из-за другой подписи, а удаление сотрёт его локальный прогресс.
+
+Для повторного экспорта задайте `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `GODOT_ANDROID_KEYSTORE_RELEASE_USER` и `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`. Для обновлений используйте тот же ключ подписи. Храните ключ и пароль вне репозитория.
+
+```sh
+mkdir -p build
+godot --headless --export-release 'Android Release ARM64' build/angel-last-judgment-0.1.0-arm64.apk
+tools/verify_apk.sh build/angel-last-judgment-0.1.0-arm64.apk arm64-release
+```
+
 ## Экспорт для Google Play
 
 Для `Android AAB` установите Android Build Template через меню **Project → Install Android Build Template**, затем настройте ключ загрузки через `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `GODOT_ANDROID_KEYSTORE_RELEASE_USER` и `GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD`. Экспортируйте через `godot --headless --export-release 'Android AAB' build/angel-last-judgment-0.1.0.aab`. Перед публикацией проверьте актуальный целевой API Google Play и увеличьте `version/code` при следующем релизе.
